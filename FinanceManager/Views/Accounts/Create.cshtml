@@ -1,0 +1,35 @@
+@model Account
+@{
+    ViewData["Title"] = "Создать счёт";
+}
+
+<h1 class="h3 mb-3">Создать счёт</h1>
+<div class="card rounded-4">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<AccountType>()" class="form-select"></select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Currency" class="form-label"></label>
+                <input asp-for="Currency" class="form-control" maxlength="3" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="InitialBalance" class="form-label"></label>
+                <input asp-for="InitialBalance" class="form-control" type="number" min="0" step="0.01" />
+                <span asp-validation-for="InitialBalance" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Сохранить</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>

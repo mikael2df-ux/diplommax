@@ -1,0 +1,46 @@
+@page
+@model FinanceManager.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Двухфакторная защита";
+}
+
+<h2 class="h4 mb-3">Двухфакторная защита</h2>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="metric-card p-3 rounded-4 h-100">
+            <div class="text-muted">Статус 2FA</div>
+            <div class="h4 @(Model.Is2faEnabled ? "text-success" : "text-danger")">@(Model.Is2faEnabled ? "Включена" : "Выключена")</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card p-3 rounded-4 h-100">
+            <div class="text-muted">Приложение-аутентификатор</div>
+            <div class="h4">@(Model.HasAuthenticator ? "Подключён" : "Не подключён")</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card p-3 rounded-4 h-100">
+            <div class="text-muted">Резервные коды</div>
+            <div class="h4">@Model.RecoveryCodesLeft</div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+    @if (!Model.HasAuthenticator || !Model.Is2faEnabled)
+    {
+        <a class="btn btn-primary" asp-page="./EnableAuthenticator">Подключить приложение и QR-код</a>
+    }
+    else
+    {
+        <a class="btn btn-outline-primary" asp-page="./EnableAuthenticator">Перенастроить QR-код</a>
+        <form method="post" asp-page-handler="Disable2fa" class="d-inline">
+            <button class="btn btn-outline-danger" type="submit">Отключить 2FA</button>
+        </form>
+    }
+    <form method="post" asp-page-handler="ResetAuthenticator" class="d-inline">
+        <button class="btn btn-outline-secondary" type="submit">Сбросить ключ приложения-аутентификатора</button>
+    </form>
+</div>

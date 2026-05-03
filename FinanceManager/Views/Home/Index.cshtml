@@ -1,0 +1,160 @@
+﻿@model FinanceManager.ViewModels.DashboardViewModel?
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Дашборд";
+}
+
+@if (Model == null)
+{
+    <section class="hero-card p-5 rounded-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="text-uppercase text-muted fw-semibold mb-2">Finance Manager</p>
+                <h1 class="display-5 fw-bold">Личный и семейный финансовый контроль в одном веб-приложении</h1>
+                <p class="lead text-muted">Учитывайте доходы и расходы, контролируйте бюджеты, анализируйте траты и двигайтесь к финансовым целям.</p>
+                <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">Начать работу</a>
+                <a class="btn btn-outline-dark btn-lg ms-2" asp-area="Identity" asp-page="/Account/Login">Войти</a>
+            </div>
+            <div class="col-lg-5">
+                <div class="metric-card hero-balance-card p-4 rounded-4">
+                    <div class="text-muted">Пример баланса</div>
+                    <div class="display-6 fw-bold">248 500 ₽</div>
+                    <div class="progress mt-3" style="height: 10px;">
+                        <div class="progress-bar bg-success" style="width: 72%"></div>
+                    </div>
+                    <div class="small text-muted mt-2">72% цели «Подушка безопасности»</div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">Финансовый дашборд</h1>
+            <div class="text-muted">Ключевые показатели за текущий месяц</div>
+        </div>
+        <a class="btn btn-primary" asp-controller="Transactions" asp-action="Create">Добавить операцию</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="metric-card p-3 rounded-4">
+                <div class="text-muted">Общий баланс</div>
+                <div class="h3">@Model.TotalBalance.ToString("N2") ₽</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card p-3 rounded-4">
+                <div class="text-muted">Доходы месяца</div>
+                <div class="h3 text-success">@Model.MonthIncome.ToString("N2") ₽</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card p-3 rounded-4">
+                <div class="text-muted">Расходы месяца</div>
+                <div class="h3 text-danger">@Model.MonthExpense.ToString("N2") ₽</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card p-3 rounded-4">
+                <div class="text-muted">Итог месяца</div>
+                <div class="h3 @(Model.MonthResult >= 0 ? "text-success" : "text-danger")">@Model.MonthResult.ToString("N2") ₽</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card rounded-4">
+                <div class="card-body">
+                    <h2 class="h5">Динамика баланса</h2>
+                    <canvas id="balanceChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card rounded-4">
+                <div class="card-body">
+                    <h2 class="h5">Расходы по категориям</h2>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-8">
+            <div class="card rounded-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="h5 mb-0">Последние операции</h2>
+                        <a asp-controller="Transactions" asp-action="Index">Все операции</a>
+                    </div>
+                    <div class="table-responsive mt-3">
+                        <table class="table align-middle">
+                            <thead><tr><th>Дата</th><th>Категория</th><th>Счёт</th><th class="text-end">Сумма</th></tr></thead>
+                            <tbody>
+                            @foreach (var item in Model.RecentTransactions)
+                            {
+                                <tr>
+                                    <td>@item.Date.ToString("dd.MM.yyyy")</td>
+                                    <td>@item.CategoryName</td>
+                                    <td>@item.AccountName</td>
+                                    <td class="text-end @(item.Type == TransactionType.Income ? "text-success" : "text-danger")">
+                                        @(item.Type == TransactionType.Income ? "+" : "-")@item.Amount.ToString("N2") ₽
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card rounded-4">
+                <div class="card-body">
+                    <h2 class="h5">Финансовые цели</h2>
+                    @foreach (var goal in Model.Goals)
+                    {
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>@goal.Name</span>
+                                <span>@goal.ProgressPercent%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" style="width: @goal.ProgressPercent%"></div>
+                            </div>
+                        </div>
+                    }
+                    <a class="btn btn-outline-primary w-100" asp-controller="FinancialGoals" asp-action="Index">Перейти к целям</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            const balanceHistory = @Html.Raw(JsonSerializer.Serialize(Model.BalanceHistory));
+            const expenseData = @Html.Raw(JsonSerializer.Serialize(Model.ExpensesByCategory));
+
+            new Chart(document.getElementById('balanceChart'), {
+                type: 'line',
+                data: {
+                    labels: balanceHistory.map(x => x.Date),
+                    datasets: [{ label: 'Баланс', data: balanceHistory.map(x => x.Balance), borderColor: '#0d6efd', tension: .35 }]
+                }
+            });
+
+            new Chart(document.getElementById('expenseChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: expenseData.map(x => x.Label),
+                    datasets: [{ data: expenseData.map(x => x.Value), backgroundColor: ['#dc3545', '#fd7e14', '#ffc107', '#20c997', '#0dcaf0', '#6f42c1'] }]
+                }
+            });
+        </script>
+    }
+}

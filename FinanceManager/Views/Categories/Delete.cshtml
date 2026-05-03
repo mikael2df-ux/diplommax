@@ -1,0 +1,16 @@
+@model Category
+@{
+    ViewData["Title"] = "Удалить категорию";
+}
+
+<div class="card rounded-4">
+    <div class="card-body">
+        <h1 class="h4">Удалить категорию «@Model.Name»?</h1>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button class="btn btn-danger" type="submit">Удалить</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+        </form>
+    </div>
+</div>

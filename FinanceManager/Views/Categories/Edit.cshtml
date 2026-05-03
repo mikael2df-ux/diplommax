@@ -1,0 +1,32 @@
+@model Category
+@{
+    ViewData["Title"] = "Изменить категорию";
+}
+
+<h1 class="h3 mb-3">Изменить категорию</h1>
+<div class="card rounded-4">
+    <div class="card-body">
+        <form asp-action="Edit" method="post" class="row g-3">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-5">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<CategoryType>()" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ParentCategoryId" class="form-label"></label>
+                <select asp-for="ParentCategoryId" asp-items="ViewBag.ParentCategoryId" class="form-select">
+                    <option value="">Нет</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Сохранить</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>

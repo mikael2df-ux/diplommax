@@ -1,0 +1,16 @@
+@model FinancialTransaction
+@{
+    ViewData["Title"] = "Удалить операцию";
+}
+
+<div class="card rounded-4">
+    <div class="card-body">
+        <h1 class="h4">Удалить операцию?</h1>
+        <p class="text-muted">@Model.Date.ToString("dd.MM.yyyy") — @Model.Category?.Name — @Model.Amount.ToString("N2")</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button class="btn btn-danger" type="submit">Удалить</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+        </form>
+    </div>
+</div>

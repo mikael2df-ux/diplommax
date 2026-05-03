@@ -1,0 +1,30 @@
+@page
+@model FinanceManager.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+@{
+    ViewData["Title"] = "Удаление аккаунта";
+}
+
+<h2 class="h4 mb-3 text-danger">Удаление аккаунта</h2>
+<div class="alert alert-danger rounded-4">
+    Это действие удалит аккаунт и связанные финансовые данные. Отменить удаление будет невозможно.
+</div>
+
+<form method="post" class="row g-3">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @if (Model.RequirePassword)
+    {
+        <div class="col-md-8">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+    }
+    <div class="col-12">
+        <button class="btn btn-danger" type="submit">Удалить аккаунт</button>
+        <a class="btn btn-outline-secondary" asp-page="./PersonalData">Отмена</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

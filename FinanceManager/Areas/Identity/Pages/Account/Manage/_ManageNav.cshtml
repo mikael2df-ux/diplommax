@@ -1,0 +1,13 @@
+@{
+    var activePage = ViewContext.RouteData.Values["page"]?.ToString();
+    string Active(string page) => string.Equals(activePage, page, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+
+<nav class="identity-manage-nav nav nav-pills flex-column gap-2">
+    <a class="nav-link @Active("/Account/Manage/Index")" asp-page="./Index">Профиль</a>
+    <a class="nav-link @Active("/Account/Manage/Email")" asp-page="./Email">Электронная почта</a>
+    <a class="nav-link @Active("/Account/Manage/ChangePassword")" asp-page="./ChangePassword">Смена пароля</a>
+    <a class="nav-link @Active("/Account/Manage/TwoFactorAuthentication")" asp-page="./TwoFactorAuthentication">Двухфакторная защита</a>
+    <a class="nav-link @Active("/Account/Manage/PersonalData")" asp-page="./PersonalData">Персональные данные</a>
+    <a class="nav-link @Active("/Account/Manage/ExternalLogins")" asp-page="./ExternalLogins">Внешние входы</a>
+</nav>

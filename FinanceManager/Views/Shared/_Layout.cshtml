@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Финансовый менеджер</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FinanceManager.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="gradient-orb orb-primary"></div>
+        <div class="gradient-orb orb-secondary"></div>
+        <div class="gradient-orb orb-accent"></div>
+        <div class="noise-layer"></div>
+    </div>
+    <header>
+        <nav class="navbar navbar-expand-lg app-navbar fixed-top">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand brand-lockup" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">FM</span>
+                    <span>
+                        <span class="brand-title">Finance Manager</span>
+                        <span class="brand-subtitle">умные финансы</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="mainNavbar" class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav nav-pills-soft flex-grow-1 ms-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Дашборд</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Accounts" asp-action="Index">Счета</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Categories" asp-action="Index">Категории</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Transactions" asp-action="Index">Операции</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Budgets" asp-action="Index">Бюджеты</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="FinancialGoals" asp-action="Index">Цели</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Reports" asp-action="Index">Отчёты</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Users">Администрирование</a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="navbar-nav account-nav">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="app-shell container-fluid px-3 px-lg-4">
+        <main role="main" class="pb-4 page-surface">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer app-footer">
+        <div class="container-fluid px-4">
+            &copy; 2026 - Finance Manager
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

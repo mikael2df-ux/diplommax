@@ -1,0 +1,50 @@
+@model FinancialTransaction
+@{
+    ViewData["Title"] = "Добавить операцию";
+}
+
+<h1 class="h3 mb-3">Добавить операцию</h1>
+<div class="card rounded-4">
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-2">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select"></select>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Amount" class="form-label"></label>
+                <input asp-for="Amount" class="form-control" type="number" min="0.01" step="0.01" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="AccountId" class="form-label"></label>
+                <select asp-for="AccountId" asp-items="ViewBag.AccountId" class="form-select"><option value="">Выберите счёт</option></select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="CategoryId" class="form-label"></label>
+                <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select"><option value="">Выберите категорию</option></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" class="form-control" maxlength="500" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TagList" class="form-label"></label>
+                <input asp-for="TagList" class="form-control" placeholder="например: еда, дом, важно" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Сохранить</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>

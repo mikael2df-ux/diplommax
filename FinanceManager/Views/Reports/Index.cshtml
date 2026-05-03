@@ -1,0 +1,91 @@
+@model ReportViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Отчёты";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div>
+        <h1 class="h3">Аналитика и отчёты</h1>
+        <div class="text-muted">Доходы, расходы, графики и экспорт за выбранный период</div>
+    </div>
+    <div>
+        <a class="btn btn-outline-success" asp-action="ExportCsv" asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")" asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")" asp-route-categoryId="@Model.CategoryId" asp-route-accountId="@Model.AccountId" asp-route-type="@Model.Type">CSV</a>
+        <a class="btn btn-outline-success" asp-action="ExportExcel" asp-route-startDate="@Model.StartDate.ToString("yyyy-MM-dd")" asp-route-endDate="@Model.EndDate.ToString("yyyy-MM-dd")" asp-route-categoryId="@Model.CategoryId" asp-route-accountId="@Model.AccountId" asp-route-type="@Model.Type">Excel</a>
+    </div>
+</div>
+
+<div class="card rounded-4 mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-2"><input name="startDate" value="@Model.StartDate.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+            <div class="col-md-2"><input name="endDate" value="@Model.EndDate.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+            <div class="col-md-2"><select name="accountId" asp-items="ViewBag.AccountId" class="form-select"><option value="">Все счета</option></select></div>
+            <div class="col-md-2"><select name="categoryId" asp-items="ViewBag.CategoryId" class="form-select"><option value="">Все категории</option></select></div>
+            <div class="col-md-2"><select name="type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select"><option value="">Все типы</option></select></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100">Сформировать</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="metric-card p-3 rounded-4"><div class="text-muted">Доходы</div><div class="h3 text-success">@Model.TotalIncome.ToString("N2") ₽</div></div></div>
+    <div class="col-md-4"><div class="metric-card p-3 rounded-4"><div class="text-muted">Расходы</div><div class="h3 text-danger">@Model.TotalExpense.ToString("N2") ₽</div></div></div>
+    <div class="col-md-4"><div class="metric-card p-3 rounded-4"><div class="text-muted">Итог</div><div class="h3 @(Model.Result >= 0 ? "text-success" : "text-danger")">@Model.Result.ToString("N2") ₽</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card rounded-4"><div class="card-body"><h2 class="h5">Доходы и расходы по месяцам</h2><canvas id="incomeExpenseChart" height="130"></canvas></div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card rounded-4"><div class="card-body"><h2 class="h5">Структура расходов</h2><canvas id="categoryChart"></canvas></div></div>
+    </div>
+</div>
+
+<div class="card rounded-4 mt-4">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Дата</th><th>Тип</th><th>Категория</th><th>Счёт</th><th>Описание</th><th class="text-end">Сумма</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.Transactions)
+            {
+                <tr>
+                    <td>@item.Date.ToString("dd.MM.yyyy")</td>
+                    <td>@item.Type.GetDisplayName()</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.AccountName</td>
+                    <td>@item.Description</td>
+                    <td class="text-end @(item.Type == TransactionType.Income ? "text-success" : "text-danger")">@(item.Type == TransactionType.Income ? "+" : "-")@item.Amount.ToString("N2")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const byMonth = @Html.Raw(JsonSerializer.Serialize(Model.IncomeExpenseByMonth));
+        const byCategory = @Html.Raw(JsonSerializer.Serialize(Model.ExpensesByCategory));
+
+        new Chart(document.getElementById('incomeExpenseChart'), {
+            type: 'bar',
+            data: {
+                labels: byMonth.map(x => x.Period),
+                datasets: [
+                    { label: 'Доходы', data: byMonth.map(x => x.Income), backgroundColor: '#198754' },
+                    { label: 'Расходы', data: byMonth.map(x => x.Expense), backgroundColor: '#dc3545' }
+                ]
+            }
+        });
+
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'pie',
+            data: {
+                labels: byCategory.map(x => x.Label),
+                datasets: [{ data: byCategory.map(x => x.Value), backgroundColor: ['#dc3545', '#fd7e14', '#ffc107', '#20c997', '#0dcaf0', '#6f42c1'] }]
+            }
+        });
+    </script>
+}

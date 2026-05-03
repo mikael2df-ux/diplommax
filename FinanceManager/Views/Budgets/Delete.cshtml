@@ -1,0 +1,15 @@
+@model Budget
+@{
+    ViewData["Title"] = "Удалить бюджет";
+}
+
+<div class="card rounded-4">
+    <div class="card-body">
+        <h1 class="h4">Удалить бюджет «@Model.Name»?</h1>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button class="btn btn-danger" type="submit">Удалить</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+        </form>
+    </div>
+</div>

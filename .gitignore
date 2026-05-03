@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/app.db
+**/*.user
+**/.vs/
+**/.vscode/
+**/wwwroot/lib/.cache/
+.devin/
+**/appsettings.Development.json

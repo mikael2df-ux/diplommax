@@ -1,0 +1,19 @@
+@page
+@model FinanceManager.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+@{
+    ViewData["Title"] = "Персональные данные";
+}
+
+<h2 class="h4 mb-3">Персональные данные</h2>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<p class="text-muted">
+    Здесь можно выгрузить данные аккаунта или удалить профиль. Финансовые данные пользователя связаны с аккаунтом и будут удалены вместе с ним.
+</p>
+
+<div class="d-flex flex-wrap gap-2">
+    <form method="post" asp-page="./DownloadPersonalData">
+        <button class="btn btn-outline-primary" type="submit">Скачать данные</button>
+    </form>
+    <a class="btn btn-outline-danger" asp-page="./DeletePersonalData">Удалить аккаунт</a>
+</div>

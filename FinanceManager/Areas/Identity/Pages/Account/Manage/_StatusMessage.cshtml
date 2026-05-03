@@ -1,0 +1,9 @@
+@model string
+
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    var statusClass = Model.StartsWith("Ошибка", StringComparison.OrdinalIgnoreCase) ? "danger" : "success";
+    <div class="alert alert-@statusClass rounded-4" role="alert">
+        @Model
+    </div>
+}
